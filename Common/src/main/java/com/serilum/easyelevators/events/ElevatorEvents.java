@@ -21,7 +21,7 @@ public class ElevatorEvents {
 			if (belowElevator != null) {
 				Vec3 finalElevatorVec = Util.getFinalElevatorVec(level, belowElevator, player.position());
 
-				player.teleportTo((ServerLevel)level, finalElevatorVec.x, finalElevatorVec.y, finalElevatorVec.z, Relative.ROTATION, player.getYRot(), player.getXRot(), true);
+				player.teleportTo((ServerLevel)level, finalElevatorVec.x, finalElevatorVec.y, finalElevatorVec.z, Relative.ROTATION, 0.0F, 0.0F, true);
 			}
 		}
 	}
@@ -38,7 +38,7 @@ public class ElevatorEvents {
 
 				Vec3 finalElevatorVec = Util.getFinalElevatorVec(level, aboveElevator, player.position());
 
-				player.teleportTo((ServerLevel)level, finalElevatorVec.x, finalElevatorVec.y, finalElevatorVec.z, Relative.ROTATION, player.getYRot(), player.getXRot(), true);
+				player.teleportTo((ServerLevel)level, finalElevatorVec.x, finalElevatorVec.y, finalElevatorVec.z, Relative.ROTATION, 0.0F, 0.0F, true);
 			}
 		}
 	}

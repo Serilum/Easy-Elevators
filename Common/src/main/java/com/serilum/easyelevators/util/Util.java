@@ -1,36 +1,54 @@
 package com.serilum.easyelevators.util;
 
-import com.natamus.collective.functions.ConfigFunctions;
 import com.mojang.datafixers.util.Pair;
+import com.natamus.collective.functions.BlockFunctions;
+import com.natamus.collective.functions.ConfigFunctions;
 import com.serilum.easyelevators.config.ConfigHandler;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class Util {
 	public static boolean isElevatorBlock(Level level, BlockPos blockPos) {
-		return isElevatorBlock(level.getBlockState(blockPos).getBlock());
+		Block block = level.getBlockState(blockPos).getBlock();
+		if (isListedAsElevatorBlock(level, block)) {
+			return true;
+		}
+
+		return isListedAsElevatorBlock(level, getUnweatheredUnwaxedCopper(block));
 	}
-	public static boolean isElevatorBlock(Block block) {
-		return ConfigFunctions.isInIdList(ConfigHandler.elevatorBlocks, BuiltInRegistries.BLOCK.getKey(block).toString());
+	public static boolean isListedAsElevatorBlock(Level level, Block block) {
+		return ConfigFunctions.isInIdList(ConfigHandler.elevatorBlocks, BlockFunctions.getBlockId(level, block));
+	}
+	@SuppressWarnings("deprecation")
+	public static Block getUnweatheredUnwaxedCopper(Block block) {
+		Block unwaxedBlock = HoneycombItem.WAX_OFF_BY_BLOCK.get().getOrDefault(block, block);
+		return WeatheringCopper.getFirst(unwaxedBlock);
 	}
 	public static boolean isElevatorChain(Level level, BlockPos blockPos) {
-		return isElevatorChain(level.getBlockState(blockPos).getBlock());
+		Block block = level.getBlockState(blockPos).getBlock();
+		if (ConfigFunctions.isInIdList(ConfigHandler.elevatorChains, BlockFunctions.getBlockId(level, block))) {
+			return true;
+		}
+
+		return isIronChainListedByItsOldId(block);
 	}
-	public static boolean isElevatorChain(Block block) {
-		return ConfigFunctions.isInIdList(ConfigHandler.elevatorChains, BuiltInRegistries.BLOCK.getKey(block).toString());
+	public static boolean isIronChainListedByItsOldId(Block block) {
+		return block.equals(Blocks.IRON_CHAIN) && ConfigFunctions.isInIdList(ConfigHandler.elevatorChains, "minecraft:chain");
 	}
 
 	public static Pair<BlockPos, BlockPos> getElevatorData(Level level, Player player, BlockPos blockPos) {
-		Block insideBlock = level.getBlockState(blockPos).getBlock();
-		if (!insideBlock.equals(Blocks.AIR) && !isElevatorChain(insideBlock)) {
+		if (level.getBlockState(blockPos).isCollisionShapeFullBlock(level, blockPos)) {
 			return null;
 		}
 
@@ -77,15 +95,26 @@ public class Util {
 	}
 
 	public static Vec3 getFinalElevatorVec(Level level, BlockPos elevatorPos, Vec3 playerVec) {
-		double x = playerVec.x;
-		double y = elevatorPos.getY();
-		double z = playerVec.z;
-
-		if (!isElevatorBlock(level, BlockPos.containing(x, y, z))) {
-			return new Vec3(elevatorPos.getX(), y+1, elevatorPos.getZ());
+		BlockPos landingPos = BlockPos.containing(playerVec.x, elevatorPos.getY(), playerVec.z);
+		if (!isElevatorBlock(level, landingPos)) {
+			return new Vec3(elevatorPos.getX(), elevatorPos.getY() + 1 + getHeightOfBlockOnTop(level, elevatorPos), elevatorPos.getZ());
 		}
 
-		return new Vec3(x, y+1, z);
+		return new Vec3(playerVec.x, landingPos.getY() + 1 + getHeightOfBlockOnTop(level, landingPos), playerVec.z);
+	}
+
+	public static double getHeightOfBlockOnTop(Level level, BlockPos elevatorPos) {
+		BlockPos abovePos = elevatorPos.above();
+		if (isElevatorChain(level, abovePos)) {
+			return 0;
+		}
+
+		VoxelShape collisionShape = level.getBlockState(abovePos).getCollisionShape(level, abovePos);
+		if (collisionShape.isEmpty()) {
+			return 0;
+		}
+
+		return collisionShape.max(Direction.Axis.Y);
 	}
 
 
