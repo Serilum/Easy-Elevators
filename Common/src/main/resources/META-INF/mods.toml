@@ -6,7 +6,7 @@ logoFile="icon.png"
 
 [[mods]]
 modId="easyelevators"
-version="1.5"
+version="2.0"
 displayName="Easy Elevators"
 displayURL="https://serilum.com/mod/easy-elevators"
 authors="Serilum"
@@ -14,7 +14,7 @@ description='''Easily go up and down fast via multiblock elevators! Highly confi
 '''
 credits='''Thank you very much to my Membership sponsors for supporting the development of this mod:  
 
-AnyankaT, aternosorg, Cherriesaurus, Linda Jansen, MWS, Tyler Behl   
+aternosorg, Cherriesaurus, Linda Jansen, MWS, Tyler Behl   
 
 If you would like to contribute too, check out https://serilum.com/donate Appreciate it! <3   
 '''
@@ -23,7 +23,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
     modId="collective"
     type="required"
     mandatory=true
-    versionRange="[8.57,)"
+    versionRange="[8.79,)"
     ordering="NONE"
     side="BOTH"
 
