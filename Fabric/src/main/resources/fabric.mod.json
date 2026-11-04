@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "easyelevators",
-  "version": "1.5",
+  "version": "2.0",
 
   "name": "Easy Elevators",
   "description": "Easily go up and down fast via multiblock elevators! Highly configurable and using vanilla resources only.",
@@ -26,7 +26,7 @@
     "fabric-api": "*",
     "minecraft": ">=26.3",
     "java": ">=25",
-    "collective": ">=8.57"
+    "collective": ">=8.79"
   },
 
   "custom": {
@@ -44,7 +44,6 @@
 	  "If you would like to contribute too, check out https://serilum.com/donate",
 	  " ",
 	  "Membership sponsors:",
-	  " AnyankaT",
 	  " aternosorg",
 	  " Cherriesaurus",
 	  " Linda Jansen",
