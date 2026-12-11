@@ -1,8 +1,8 @@
 package com.serilum.easyelevators.util;
 
 import com.mojang.datafixers.util.Pair;
-import com.natamus.collective.functions.BlockFunctions;
-import com.natamus.collective.functions.ConfigFunctions;
+import com.serilum.collective.functions.BlockFunctions;
+import com.serilum.collective.functions.ConfigFunctions;
 import com.serilum.easyelevators.config.ConfigHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

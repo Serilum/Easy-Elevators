@@ -1,6 +1,6 @@
 package com.serilum.easyelevators.config;
 
-import com.natamus.collective.config.DuskConfig;
+import com.serilum.collective.config.DuskConfig;
 import com.serilum.easyelevators.util.Reference;
 
 import java.util.Arrays;
