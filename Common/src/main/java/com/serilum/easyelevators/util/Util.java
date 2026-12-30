@@ -6,6 +6,7 @@ import com.natamus.collective.functions.ConfigFunctions;
 import com.serilum.easyelevators.config.ConfigHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.HoneycombItem;
 import net.minecraft.world.level.Level;
@@ -45,6 +46,18 @@ public class Util {
 	}
 	public static boolean isIronChainListedByItsOldId(Block block) {
 		return block.equals(Blocks.IRON_CHAIN) && ConfigFunctions.isInIdList(ConfigHandler.elevatorChains, "minecraft:chain");
+	}
+
+	public static boolean isJumpingWithoutRoomAbove(ServerPlayer player, double newY) {
+		if (!player.getLastClientInput().jump()) {
+			return false;
+		}
+
+		if (player.isPassenger() || player.getAbilities().flying) {
+			return false;
+		}
+
+		return newY == player.getY();
 	}
 
 	public static Pair<BlockPos, BlockPos> getElevatorData(Level level, Player player, BlockPos blockPos) {

@@ -4,6 +4,7 @@ import com.mojang.datafixers.util.Pair;
 import com.serilum.easyelevators.util.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Relative;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -40,6 +41,12 @@ public class ElevatorEvents {
 
 				player.teleportTo((ServerLevel)level, finalElevatorVec.x, finalElevatorVec.y, finalElevatorVec.z, Relative.ROTATION, 0.0F, 0.0F, true);
 			}
+		}
+	}
+
+	public static void onLeaveGround(Level level, ServerPlayer player, double newY) {
+		if (Util.isJumpingWithoutRoomAbove(player, newY)) {
+			onJump(level, player);
 		}
 	}
 }
